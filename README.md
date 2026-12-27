@@ -1,108 +1,263 @@
-# KRIKBUZZ LIVE
+# 🏏 KRIKBUZZ LIVE
 
-> **Every Ball. Every Moment. Every Fan.**
+### Beyond the Score. Experience Every Ball.
 
-A full-stack real-time cricket intelligence platform built for the **INDIA AI OPEN** challenge on Unstop. Features live WebSocket ball-by-ball streaming with zero-loss reconnection replay, asynchronous Gemini AI commentary, a strictly grounded "Ask the Match" assistant, interactive over predictions, a live fan podium leaderboard, rate-limited & moderated fan chat, rich Recharts analytics, an RBAC-protected admin simulator panel, and **10 genuinely distinct broadcast themes**.
+\<p align="center">
+&#x20; \<img src="[https://img.shields.io/badge/AI-Powered-blueviolet?style=for-the-badge](https://img.shields.io/badge/AI-Powered-blueviolet?style=for-the-badge)" />
+&#x20; \<img src="[https://img.shields.io/badge/Cricket-Live-green?style=for-the-badge](https://img.shields.io/badge/Cricket-Live-green?style=for-the-badge)" />
+&#x20; \<img src="[https://img.shields.io/badge/Platform-Web-orange?style=for-the-badge](https://img.shields.io/badge/Platform-Web-orange?style=for-the-badge)" />
+\</p>
+
+\<p align="center">
+&#x20; \<b>An AI-Powered Live Cricket Match Centre\</b>
+\</p>
+
+\<p align="center">
+&#x20; Real-time cricket updates, intelligent match insights, predictions, and fan engagement — all in one powerful platform.
+\</p>
+
+\<p align="center">
+&#x20; 🌐 \<a href="[https://krikbuzz-live-nine-ivory.vercel.app](https://krikbuzz-live-nine-ivory.vercel.app)">\<b>EXPLORE LIVE DEMO\</b>\</a>
+\</p>
 
 ---
 
-## Tech Stack
+## 🏆 About The Project
 
-- **Frontend:** React 19, TypeScript, Vite 8, React Router v7, Tailwind CSS v4, Recharts, Lucide Icons
-- **Backend:** Node.js 22, Express 4, Native WebSocket (`ws`), SQLite (`better-sqlite3`, WAL mode), JWT (`jsonwebtoken`), `bcryptjs`
-- **AI Integration:** `@google/genai` Interactions API (`gemini-helium`) — server-side only, with transparent fallbacks when `GEMINI_API_KEY` is unconfigured
+**Krikbuzz Live** is a modern, interactive cricket platform designed to transform the way fans experience live cricket.
+
+It brings together live match information, ball-by-ball updates, AI-powered match analysis, predictions, leaderboards, and fan conversations in one unified experience.
+
+Whether you're tracking every delivery, predicting the next over, or discussing match situations with fellow fans, Krikbuzz Live keeps you connected to the game.
+
+**It's not just about watching the score. It's about experiencing every moment.**
 
 ---
 
-## Local Installation & Run
+## ✨ Key Features
+
+### 🏏 Live Match Centre
+
+- Live cricket scoreboard.
+- Match and innings information.
+- Ball-by-ball match updates.
+- Real-time match experience.
+
+### 🤖 AI Match Assistant
+
+- Ask questions about the match.
+- Get AI-powered match explanations.
+- Understand match situations.
+- Receive insights based on available match information.
+
+### 🎯 Smart Predictions
+
+- Predict runs in upcoming overs.
+- Multiple prediction categories.
+- Prediction tracking.
+- Accuracy and points tracking.
+
+### 💬 Fan Zone
+
+- Interactive fan conversations.
+- Share match opinions.
+- Engage with other cricket fans.
+- Live chat experience.
+
+### 🏆 Leaderboard
+
+- Track prediction performance.
+- View fan rankings.
+- Compete through match predictions.
+
+### 👤 User Profile
+
+- User registration and login.
+- Personal profile information.
+- Prediction statistics.
+- Chat activity and performance tracking.
+
+---
+
+## 🖥️ Platform Experience
+
+| Module       | Description                      |
+| ------------ | -------------------------------- |
+| Dashboard    | Cricket match overview           |
+| Live Score   | Match score and innings          |
+| Ball-by-Ball | Delivery updates                 |
+| AI Assistant | AI-powered match Q&A             |
+| Predictions  | Predict upcoming over runs       |
+| Fan Zone     | Interactive cricket discussions  |
+| Leaderboard  | Prediction rankings              |
+| My Profile   | Personal activity and statistics |
+
+---
+
+## 🛠️ Technology Stack
+
+Krikbuzz Live is built using modern web development technologies.
+
+> Update this section with the exact libraries, frameworks, database, and AI provider used in the final source code.
+
+- **Frontend:** [Actual frontend framework]
+- **Backend:** [Actual backend framework]
+- **Database:** [Actual database]
+- **AI Integration:** [Actual AI provider/model]
+- **Real-Time Communication:** WebSocket (if implemented)
+- **Deployment:** Vercel
+
+---
+
+## 🏗️ Application Architecture
+
+```text
+              KRIKBUZZ LIVE
+                    |
+          ┌─────────┴─────────┐
+          |                   |
+       FRONTEND            BACKEND
+          |                   |
+   ┌──────┼──────┐      ┌─────┼──────┐
+   |      |      |      |     |      |
+ Dashboard Live  Fan   Auth  Match   AI
+          Score Zone         API   Assistant
+                  |           |
+              Predictions  Database
+                  |
+              Leaderboard
+```
+
+*Conceptual architecture. Adjust to match the implemented application.*
+
+---
+
+## 🚀 Getting Started
+
+Follow these steps to run the project locally.
+
+### Prerequisites
+
+- Node.js
+- npm
+- Git
+- Required database and AI service configuration, if applicable.
+
+### 1. Clone the Repository
 
 ```bash
-# 1. Install dependencies
+git clone https://github.com/kaavyaaahh-prog/Krikbuzz-Live.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
+cd Krikbuzz-Live
+```
+
+### 3. Install Dependencies
+
+```bash
 npm install
+```
 
-# 2. Configure environment variables (optional: set GEMINI_API_KEY for live Gemini AI)
-cp .env.example .env
+### 4. Configure Environment Variables
 
-# 3. Start full-stack dev server (Express + WebSocket + Vite middleware on port 3000)
+Create a `.env` file and configure the environment variables required by the application.
+
+Never upload passwords, API keys, or secret credentials to GitHub.
+
+### 5. Run the Application
+
+```bash
 npm run dev
-
-# 4. Run backend unit tests
-npm test
-
-# 5. Build for production (frontend -> dist/, backend -> dist-server/server.mjs)
-npm run build
-
-# 6. Run production build
-npm start
 ```
 
----
+Open the local URL displayed in your terminal.
 
-## Environment Variables
-
-| Variable | Side | Purpose |
-| --- | --- | --- |
-| `GEMINI_API_KEY` | Backend | Optional Gemini API key for live commentary, Ask the Match AI, and chat moderation. Falls back transparently when unset. |
-| `PORT` | Backend | HTTP & WebSocket server port (defaults to `3000`). |
-| `SQLITE_PATH` | Backend | File path for persistent SQLite storage (defaults to `./data/krikbuzz.db`). |
-| `CORS_ORIGINS` | Backend | Comma-separated allowed frontend origins when deployed separately (e.g. `https://krikbuzz.vercel.app`). |
-| `ADMIN_BOOTSTRAP_PASSCODE` | Backend | Optional passcode required to elevate an account to `admin`. If unset and no admin exists yet, the first signed-in user may claim the admin role once via `/app/admin`. |
-| `VITE_API_BASE_URL` | Frontend | Optional backend origin for separate Vercel deployment (leave empty for same-origin). |
-| `VITE_WS_BASE_URL` | Frontend | Optional WebSocket origin (e.g. `wss://api.yourdomain.com`). |
+*Note: These commands assume a root-level Node.js application. If the project uses separate frontend and backend folders, follow the scripts and setup instructions in those folders.*
 
 ---
 
-## Required API Contract
+## 📂 Project Structure
 
-| Method | Endpoint | Auth | Description |
-| --- | --- | --- | --- |
-| `GET` | `/api/health` | Public | Returns `{"status":"ok"}` |
-| `POST` | `/api/auth/signup` | Public | Create a fan account (`username`, `email`, `password`), returns JWT + user |
-| `POST` | `/api/auth/login` | Public | Authenticate with email/username + password, returns JWT + user |
-| `GET` | `/api/matches` | Public | List seeded demo matches with live computed snapshots |
-| `GET` | `/api/matches/:id/balls?since=:seq` | Public | Replay all recorded balls strictly after sequence number `seq` |
-| `POST` | `/api/matches/:id/predictions` | Bearer JWT | Submit next-over prediction (`0-5`, `6-10`, `11+`) before over locks |
-| `GET` | `/api/matches/:id/leaderboard` | Public | Ranked fan leaderboard (includes `myEntry` if Bearer token sent) |
-| `POST` | `/api/matches/:id/chat` | Bearer JWT | Send live chat message (5 msgs / 10s limit; HTTP 422 on abusive content) |
-| `POST` | `/api/matches/:id/ask` | Bearer JWT | Grounded "Ask the Match" Q&A strictly from SQLite match data |
-| `POST` | `/api/matches/:id/simulate` | Admin JWT | Control simulator: `{ action: "start" | "stop" | "step" | "reset" }` |
-
-### WebSocket Stream
-
-```
-/ws?matchId=demo&since=0
+```text
+Krikbuzz-Live/
+│
+├── frontend/
+├── backend/
+├── public/
+├── .gitignore
+├── package.json
+├── README.md
+└── ARCHITECTURE.md
 ```
 
-- On connect, the hub synchronously replays every missed delivery with `seq > since` in strict ascending order while buffering any concurrent live broadcasts.
-- Buffered events with `seq <= highestSentSeq` are deduplicated before flushing, guaranteeing **zero lost balls and zero duplicates** between replay and live subscription.
-- Every ball message includes `type: "ball"`, increasing `seq`, `ball` payload, `commentary`, and `commentarySource` (`"gemini"` or `"fallback"`).
+*Illustrative structure — replace with the actual repository structure.*
 
 ---
 
-## Deployment Guide
+## 🎯 Project Goals
 
-### Frontend on Vercel
-
-1. Connect this repository to Vercel.
-2. Build command: `npm run build` · Output directory: `dist`.
-3. `vercel.json` is preconfigured with SPA rewrites so refreshing nested routes like `/app/ball-by-ball` or `/app/predictions` resolves cleanly to `index.html`.
-4. Set environment variables in Vercel:
-   - `VITE_API_BASE_URL=https://your-persistent-backend-url`
-   - `VITE_WS_BASE_URL=wss://your-persistent-backend-url`
-
-### Backend on a Persistent Node.js Host (Railway / Render / Fly.io / Cloud Run with Persistent Disk)
-
-> **Important:** Do **not** deploy the backend simulator or WebSocket hub onto Vercel serverless functions. Use a long-running Node.js service with persistent disk storage mounted for `SQLITE_PATH`.
-
-1. Mount a persistent volume (e.g. `/data`).
-2. Set `SQLITE_PATH=/data/krikbuzz.db`.
-3. Set `CORS_ORIGINS=https://your-vercel-app.vercel.app`.
-4. Optionally set `GEMINI_API_KEY` and `ADMIN_BOOTSTRAP_PASSCODE`.
-5. Build command: `npm run build:server` · Start command: `npm start` (`node dist-server/server.mjs`).
+- Make live cricket information easy to access.
+- Improve fan engagement through interactive features.
+- Bring AI-powered match insights into cricket.
+- Create an engaging prediction experience.
+- Combine match updates and fan interaction in one platform.
 
 ---
 
-## Admin Access
+## 🔮 Future Enhancements
 
-- In development/fresh deployments without `ADMIN_BOOTSTRAP_PASSCODE`, sign up normally, visit `/app/admin`, and click **Claim First Admin Account**. The one-time claim locks atomically once an admin exists.
-- In production, set `ADMIN_BOOTSTRAP_PASSCODE` in the backend environment to guard admin elevation via constant-time comparison.
+- Multi-match live coverage.
+- Advanced match analytics.
+- Enhanced AI commentary.
+- Push notifications for important match events.
+- Progressive Web App (PWA) support.
+- Improved offline experience.
+- Advanced fan engagement features.
+
+---
+
+## 🌟 Why Krikbuzz Live?
+
+Traditional scoreboards focus mainly on match statistics.
+
+Krikbuzz Live aims to bring together:
+
+- **Live Cricket** – Follow the action.
+- **Artificial Intelligence** – Understand the game.
+- **Predictions** – Test your cricket knowledge.
+- **Fan Community** – Share the excitement.
+
+One platform. Every delivery. A smarter cricket experience.
+
+---
+
+## 🌐 Live Deployment
+
+\<p align="center">   \<a href="[https://krikbuzz-live-nine-ivory.vercel.app](https://krikbuzz-live-nine-ivory.vercel.app)">     \<img src="[https://img.shields.io/badge/VISIT-KRIKBUZZ%20LIVE-success?style=for-the-badge&logo=vercel](https://img.shields.io/badge/VISIT-KRIKBUZZ%20LIVE-success?style=for-the-badge\&logo=vercel)" />   \</a> \</p>
+
+🔗 [https://krikbuzz-live-nine-ivory.vercel.app](https://krikbuzz-live-nine-ivory.vercel.app)
+
+---
+
+## 👩‍💻 Project Information
+
+**Project Name:** Krikbuzz Live
+
+**Category:** AI / Sports Technology / Web Development
+
+**Project Type:** Live Cricket Match Centre
+
+**Deployment Platform:** Vercel
+
+---
+
+\<p align="center">
+&#x20; \<b>🏏 KRIKBUZZ LIVE\</b>
+&#x20; \<br/>
+&#x20; \<i>Beyond the Score. Experience Every Ball.\</i>
+&#x20; \<br/>\<br/>
+&#x20; Made with passion for cricket and technology.
+\</p>
