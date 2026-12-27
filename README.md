@@ -2,33 +2,27 @@
 
 ### Beyond the Score. Experience Every Ball.
 
-<p align="center">
-  <strong>An AI-Powered Live Cricket Match Centre</strong>
-</p>
+**An AI-Powered Real-Time Cricket Match Centre**
 
 <p align="center">
-  Follow the match. Explore the insights. Experience the game.
-</p>
-
-<p align="center">
-  <a href="https://krikbuzz-live-nine-ivory.vercel.app/"><strong>🌐 LIVE DEMO</strong></a>
-  &nbsp; • &nbsp;
-  <a href="https://github.com/kaavyaaahh-prog/Krikbuzz-Live"><strong>💻 SOURCE CODE</strong></a>
+  <a href="https://krikbuzz-live-nine-ivory.vercel.app/">
+    🌐 LIVE DEMO
+  </a>
+  &nbsp; | &nbsp;
+  <a href="https://github.com/kaavyaaahh-prog/Krikbuzz-Live">
+    💻 GITHUB REPOSITORY
+  </a>
 </p>
 
 ---
 
-## 🏆 About The Project
+## 🚀 Project Overview
 
-**Krikbuzz Live** is an interactive, AI-powered cricket platform built to bring match information, intelligent insights, and fan engagement together in one digital experience.
+Krikbuzz Live is an interactive, AI-powered cricket match platform that brings live-style cricket updates, ball-by-ball commentary, match analytics, fan engagement, and intelligent match assistance together in one application.
 
-More than a traditional scoreboard, the platform combines live-style match updates, ball-by-ball commentary, AI-powered match assistance, prediction activities, and interactive fan features.
+The platform combines a React-based frontend with a Node.js and Express backend, WebSocket-based real-time communication, SQLite persistence, and Google Gemini AI integration.
 
-The application is designed with a modern React frontend, a Node.js backend, real-time WebSocket communication, and persistent SQLite storage.
-
-> **Every delivery has a story. Krikbuzz Live brings that story closer to every fan.**
-
----
+It is designed to provide an engaging cricket experience while demonstrating real-world full-stack development, real-time event processing, database management, and AI integration.
 
 ## ✨ Key Features
 
@@ -41,68 +35,65 @@ The application is designed with a modern React frontend, a Node.js backend, rea
 
 ### 🤖 AI Match Assistant
 - Ask questions about match situations.
-- AI-powered match explanations.
+- AI-generated match explanations.
 - Context-aware cricket insights.
-- Match information grounded in available database records.
-- Fallback responses when AI is unavailable.
+- Database-grounded answers.
+- Deterministic fallback when AI is unavailable.
 
 ### 🎯 Match Predictions
 - Predict upcoming-over run categories.
 - Track prediction history.
-- Points-based prediction performance.
-- Prediction accuracy tracking.
+- Points-based scoring system.
+- Prediction accuracy statistics.
+- Leaderboard integration.
+
+*Predictions are a non-monetary, points-based fan activity.*
 
 ### 💬 Fan Zone
 - Interactive fan discussions.
 - Match-related conversations.
-- Real-time chat experience.
-- Content moderation support.
+- Real-time chat updates.
+- AI-assisted chat moderation.
+- Message history.
 
 ### 🏆 Leaderboard
-- Prediction points tracking.
-- Player rankings.
-- Performance comparison.
-- User activity statistics.
+- User rankings.
+- Prediction points.
+- Accuracy statistics.
+- Performance tracking.
 
-### 👤 User Profile
+### 👤 User Profiles
 - User registration and login.
 - Personal profile information.
-- Prediction statistics.
-- Chat activity tracking.
+- Prediction history.
+- Chat activity statistics.
 
----
-
-## 🖥️ Platform Modules
-
-| Module | Description |
-|---|---|
-| Dashboard | Match overview and navigation |
-| Live Score | Scoreboard and innings details |
-| Ball-by-Ball | Delivery updates and commentary |
-| AI Assistant | AI-powered match insights |
-| Predictions | Upcoming-over prediction activities |
-| Fan Zone | Interactive fan discussions |
-| Leaderboard | Points and performance rankings |
-| My Profile | User information and activity |
+### 🔐 Admin & Security
+- Admin access management.
+- Server-side role verification.
+- Match simulator controls.
+- Moderation logs.
+- Protected API endpoints.
 
 ---
 
 ## 🛠️ Technology Stack
 
-| Layer | Technologies |
+| Category | Technologies |
 |---|---|
 | Frontend | React 19, TypeScript |
 | Build Tool | Vite |
-| Styling | Tailwind CSS 4, CSS Variables |
-| UI Icons | Lucide React |
 | Routing | React Router |
+| Styling | Tailwind CSS 4, CSS Variables |
 | Charts | Recharts |
+| Icons | Lucide React |
 | Backend | Node.js, Express.js |
-| Real-Time Communication | WebSocket (`ws`) |
+| Real-Time | WebSocket (`ws`) |
 | Database | SQLite, better-sqlite3 |
-| AI Integration | Google Gemini API (`@google/genai`) |
+| AI Integration | Google Gemini (`@google/genai`) |
 | Authentication | JWT, bcryptjs |
-| Deployment | Vercel frontend |
+| Testing | Node.js Test Runner, TypeScript |
+| Deployment | Vercel (frontend) |
 | Version Control | Git, GitHub |
 
 ---
@@ -114,201 +105,69 @@ The application is designed with a modern React frontend, a Node.js backend, rea
                        |
              +---------+---------+
              |                   |
-         FRONTEND              BACKEND
-             |                   |
-       React + Vite         Node.js + Express
-             |                   |
-       React Router        REST API + WebSocket
-             |                   |
-             |          +--------+--------+
-             |          |        |        |
-             |        SQLite   Gemini   Auth
-             |          |        AI       |
-             +----------+--------+--------+
-                       |
-                MATCH EXPERIENCE
+        React 19 SPA        Express Server
+          (Vite)                  |
+             |            +------+------+
+             |            |      |      |
+          REST API      Auth   WebSocket AI
+             |            |      |      |
+             +------------+------+------+
+                          |
+                    SQLite Database
+                          |
+       +------------------+------------------+
+       |          |          |       |        |
+      Users     Matches     Balls  Chat   Predictions
+                                      |
+                                Notifications
 ```
 
-### Architecture Highlights
-
-- React frontend for interactive user experiences.
-- Express backend for API operations.
-- WebSocket communication for real-time match events.
-- SQLite database for persistent application data.
-- Gemini integration for AI-powered commentary and match assistance.
-- JWT-based authentication and role-based access control.
+**Architecture documentation:** [ARCHITECTURE.md](ARCHITECTURE.md)
 
 ---
 
-## ⚡ Real-Time & AI Capabilities
+## 📡 API Reference
 
-### WebSocket Communication
-The application uses WebSocket connections to deliver match events to connected clients.
+Base path: `/api`
 
-- Match-specific subscriptions.
-- Ball event broadcasting.
-- Replay-then-live event synchronization.
-- Duplicate event protection.
-- Live commentary updates.
+| Method | Endpoint | Purpose | Access |
+|---|---|---|---|
+| GET | `/health` | Health check | Public |
+| GET | `/meta` | Runtime metadata | Public |
+| POST | `/auth/signup` | Register user | Public |
+| POST | `/auth/login` | User login | Public |
+| GET | `/auth/me` | Current user | Authenticated |
+| POST | `/auth/admin-claim` | Claim admin access | Authenticated |
+| GET | `/matches` | List matches | Public |
+| GET | `/matches/:id` | Match snapshot | Public |
+| GET | `/matches/:id/balls?since=:seq` | Ball replay | Public |
+| GET | `/matches/:id/predictions/eligibility` | Prediction eligibility | Public |
+| GET | `/matches/:id/predictions` | User predictions | Authenticated |
+| POST | `/matches/:id/predictions` | Submit prediction | Authenticated |
+| GET | `/matches/:id/leaderboard` | Match leaderboard | Public |
+| GET | `/matches/:id/chat` | Chat history | Public |
+| POST | `/matches/:id/chat` | Submit chat message | Authenticated |
+| POST | `/matches/:id/ask` | Ask the Match AI | Authenticated |
+| GET | `/matches/:id/analytics` | Match analytics | Public |
+| GET | `/notifications` | Notifications feed | Public / Optional Auth |
+| GET | `/profile` | User profile summary | Authenticated |
+| GET | `/admin/overview` | Admin overview | Admin |
+| POST | `/matches/:id/simulate` | Simulator control | Admin |
 
-### AI Integration
-Google Gemini integration supports:
+### WebSocket
 
-- Match commentary generation.
-- Ask the Match assistant.
-- Match context explanations.
-- Chat moderation support.
+```text
+/ws?matchId=demo&since=N
+```
 
-AI-generated commentary is processed separately from the core match event flow, allowing match updates to remain responsive.
+The WebSocket connection supports match-specific subscriptions and replay-then-live synchronization.
 
 ---
 
-## 🔐 Security & Reliability
+## 🧠 AI Usage Log
 
-- Password hashing with bcryptjs.
-- JWT-based authentication.
-- Role-based admin authorization.
-- Parameterized SQLite queries.
-- Server-side API key handling.
-- Chat rate limiting.
-- Chat moderation and audit logging.
-- Environment-based configuration.
+Krikbuzz Live uses Google Gemini through the `@google/genai` SDK.
 
-**Security Note:** API keys, passwords, and private environment variables must never be committed to the repository.
-
----
-
-## 🚀 Getting Started
-
-Follow these steps to run Krikbuzz Live locally.
-
-### Prerequisites
-
-- Node.js
-- npm
-- Git
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/kaavyaaahh-prog/Krikbuzz-Live.git
-```
-
-### 2. Navigate to the Project
-
-```bash
-cd Krikbuzz-Live
-```
-
-### 3. Install Dependencies
-
-```bash
-npm install
-```
-
-### 4. Configure Environment Variables
-
-Create a `.env` file using `.env.example` as the reference.
-
-Important variables:
-
-| Variable | Purpose |
-|---|---|
-| `GEMINI_API_KEY` | Gemini AI integration |
-| `APP_URL` | Application URL |
-| `PORT` | Server port |
-| `SQLITE_PATH` | SQLite database location |
-| `CORS_ORIGINS` | Allowed frontend origins |
-| `VITE_API_BASE_URL` | Optional API base URL |
-| `VITE_WS_BASE_URL` | Optional WebSocket URL |
-| `ADMIN_BOOTSTRAP_PASSCODE` | Optional admin setup passcode |
-
-Use your own private configuration values. Do not publish secrets.
-
-### 5. Start Development Server
-
-```bash
-npm run dev
-```
-
-### 6. Build for Production
-
-```bash
-npm run build
-```
-
-### 7. Start Production Server
-
-```bash
-npm start
-```
-
----
-
-## 🧪 Testing
-
-The project includes a server-side test script.
-
-Run:
-
-```bash
-npm test
-```
-
-TypeScript validation:
-
-```bash
-npm run lint
-```
-
----
-
-## 🌐 Live Deployment
-
-**Live Application:**
-
-https://krikbuzz-live-nine-ivory.vercel.app/
-
-**GitHub Repository:**
-
-https://github.com/kaavyaaahh-prog/Krikbuzz-Live
-
-The frontend is deployed on Vercel. The backend requires a persistent Node.js hosting environment for WebSocket communication and persistent SQLite storage. Configure the corresponding API and WebSocket environment variables when deploying the frontend separately.
-
----
-
-## 📚 What I Learned
-
-Building Krikbuzz Live provided hands-on experience with:
-
-- Modern React application development.
-- TypeScript-based frontend architecture.
-- Node.js and Express backend development.
-- REST API integration.
-- Real-time WebSocket communication.
-- SQLite database management.
-- AI integration using Google Gemini.
-- Authentication and authorization.
-- Real-time event synchronization.
-- Application architecture and deployment.
-
----
-
-## 👩‍💻 Developer
-
-**Kavya M**
-
-B.E. Computer and Communication Engineering
-
-- **GitHub:** https://github.com/kaavyaaahh-prog
-- **LinkedIn:** https://www.linkedin.com/in/kavya-m-4a60133aa/
-
----
-
-<p align="center">
-  <strong>🏏 KRIKBUZZ LIVE</strong>
-  <br/>
-  Beyond the Score. Experience Every Ball.
-  <br/><br/>
-  Built with passion for cricket and technology.
-</p>
+| AI Component | Usage | Fallback |
+|---|---|---|
+| Match Commentary |
