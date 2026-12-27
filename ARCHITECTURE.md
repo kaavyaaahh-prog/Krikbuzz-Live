@@ -79,3 +79,156 @@ When a client connects to `/ws?matchId=demo&since=S`:
 - Chat endpoints enforce a sliding-window rate limit (5 messages / 10s per user) and reject abusive content with HTTP 422 while recording audit entries in `moderation_logs`.
 - Admin simulator controls require verified `role === 'admin'` on the server.
 - `GEMINI_API_KEY` never leaves the backend server process.
+- ---
+
+## 6. Data Model & Relationships
+
+The database follows a relational structure using SQLite with Write-Ahead Logging (WAL) enabled.
+
+### Entity Relationships
+
+```text
+              USERS
+                |
+       +--------+---------+
+       |        |         |
+       ▼        ▼         ▼
+  PREDICTIONS  CHAT    NOTIFICATIONS
+       |     MESSAGES
+       |        |
+       +--------+
+            |
+            ▼
+          MATCHES
+            |
+            ▼
+           BALLS
+
+       MODERATION_LOGS
+              |
+              ▼
+            USERS
+```
+
+### Relationship Details
+
+| Relationship | Description |
+|---|---|
+| Users → Predictions | One user can create multiple predictions |
+| Matches → Predictions | One match can contain multiple predictions |
+| Users → Chat Messages | One user can send multiple chat messages |
+| Matches → Chat Messages | One match can have multiple chat messages |
+| Matches → Balls | One match contains multiple ball events |
+| Matches → Notifications | Notifications can be associated with a match |
+| Users → Notifications | Notifications may target individual users |
+| Users → Moderation Logs | Moderation actions are associated with users |
+
+### Data Integrity
+
+- Unique usernames and email addresses.
+- Unique ball sequence per match.
+- Unique prediction per user, match, and over.
+- Prepared statements for database operations.
+- Foreign-key relationships for associated records.
+- Persistent storage for match and user data.
+
+---
+
+## 7. Architecture Trade-offs & Design Decisions
+
+The application uses a deliberately simple architecture while maintaining real-time communication and data consistency.
+
+| Design Decision | Advantage | Trade-off |
+|---|---|---|
+| React SPA | Interactive and modular UI | Requires API connectivity |
+| Express backend | Centralized business logic | Requires persistent server hosting |
+| SQLite with WAL | Lightweight and simple deployment | Limited multi-writer concurrency |
+| WebSocket | Low-latency event delivery | Requires connection lifecycle management |
+| JWT in memory | Avoids persistent browser token storage | Users may need to authenticate again after refresh |
+| Gemini AI | Contextual commentary and match assistance | External API latency and usage limits |
+| Fallback commentary | Keeps match updates responsive | Less expressive than AI-generated commentary |
+| Replay-then-Live | Recovers missed match events | Requires sequence tracking and buffering |
+
+### Why These Choices?
+
+**SQLite:** Selected for its lightweight setup, transactional persistence, and suitability for the application's current scale.
+
+**WebSocket:** Selected because continuous match updates are better delivered through a persistent connection than repeated polling.
+
+**Server-side AI:** Gemini requests stay on the backend, protecting API credentials and allowing AI output to be validated before use.
+
+**Non-blocking commentary:** Core match events are persisted and broadcast before AI commentary generation, preventing external AI latency from blocking the match event pipeline.
+
+---
+
+## 8. Deployment Architecture
+
+The deployment separates the frontend and backend responsibilities.
+
+```text
+             USER BROWSER
+                  |
+                  ▼
+          VERCEL FRONTEND
+           React + Vite SPA
+                  |
+          HTTPS REST / WSS
+                  |
+                  ▼
+         PERSISTENT NODE HOST
+          Express + WebSocket
+                  |
+          +-------+-------+
+          |               |
+          ▼               ▼
+       SQLITE          GEMINI API
+     PERSISTENT       SERVER-SIDE
+       STORAGE
+```
+
+### Frontend Configuration
+
+- Deploy the React application on Vercel.
+- Configure `VITE_API_BASE_URL` when using a separately hosted API.
+- Configure `VITE_WS_BASE_URL` when using a separately hosted WebSocket server.
+
+### Backend Configuration
+
+- Run the Node.js Express server on a persistent hosting environment.
+- Configure allowed origins using `CORS_ORIGINS`.
+- Store `GEMINI_API_KEY` securely.
+- Mount persistent storage for the SQLite database.
+- Configure the server port using `PORT`.
+
+### Production Considerations
+
+- SQLite storage must survive application restarts and redeployments.
+- WebSocket hosting must support persistent connections.
+- Frontend and backend origins must be configured consistently.
+- API credentials must remain server-side.
+
+---
+
+## 9. Limitations & Future Improvements
+
+- Integrate an external authoritative cricket data provider.
+- Expand automated integration and end-to-end testing.
+- Add database backup and recovery automation.
+- Improve horizontal scalability using a dedicated database and shared event infrastructure.
+- Add monitoring and structured production logging.
+- Expand accessibility and automated UI testing.
+
+These improvements can support the platform as its user base and real-time workloads grow.
+
+---
+
+## 10. Design Principles
+
+Krikbuzz Live follows these core engineering principles:
+
+1. **Data Integrity:** Persist authoritative match events before broadcasting them.
+2. **Real-Time Responsiveness:** Deliver match updates without waiting for AI generation.
+3. **Security by Design:** Keep authentication and AI credentials on the backend.
+4. **Graceful Degradation:** Provide deterministic fallbacks when external AI services are unavailable.
+5. **Recoverability:** Support replay of missed events using sequence numbers.
+6. **Maintainability:** Separate frontend presentation, backend logic, persistence, and AI orchestration.
